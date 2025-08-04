@@ -6,3 +6,21 @@ spring:
   ai:
     dashscope:
       api-key: ${AI_DASHSCOPE_API_KEY}
+      chat:
+        options:
+          model: qwen-plus
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+  group-config:
+    - group: "default"
+      paths-to-match: "/**"
+      packages-to-scandocs: com.example.myagent.controller
+
+knife4j:
+  enable: true
+
