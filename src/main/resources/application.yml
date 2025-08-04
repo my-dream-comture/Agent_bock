@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: myagent
+  profiles:
+    active: local
+  ai:
+    dashscope:
+      api-key: ${AI_DASHSCOPE_API_KEY}
