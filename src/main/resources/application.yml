@@ -9,6 +9,12 @@ spring:
       chat:
         options:
           model: qwen-plus
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: ${MYSQL_USERNAME}
+    password: ${MYSQL_PASSWORD}
+    url: ${MYSQL_URL}
+
 springdoc:
   swagger-ui:
     path: /swagger-ui.html
@@ -23,4 +29,14 @@ springdoc:
 
 knife4j:
   enable: true
+# application.yml
+#pg:
+#  datasource:
+#    driver-class-name: org.postgresql.Driver
+#    jdbc-url: ${MYSQL_URL}
+#    username: ${MYSQL_USERNAME}
+#    password: ${MYSQL_PASSWORD}
+#    # 其他数据源参数（如连接池配置）
+#    initial-size: 5
+#    max-active: 20
 
