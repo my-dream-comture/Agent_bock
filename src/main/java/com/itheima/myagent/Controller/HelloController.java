@@ -1,5 +1,6 @@
 package com.itheima.myagent.Controller;
 
+import com.itheima.myagent.annotation.Accessannotation;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;

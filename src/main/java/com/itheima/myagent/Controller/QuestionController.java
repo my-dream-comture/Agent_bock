@@ -36,7 +36,7 @@ public class QuestionController {
 
     // 更新题目
     @PutMapping("/{id}")
-    public boolean update(@PathVariable String id, @RequestBody Question question) {
+    public boolean update(@PathVariable Long id, @RequestBody Question question) {
         return questionService.updateQuestion(id, question);
     }
 

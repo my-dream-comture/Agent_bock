@@ -10,8 +10,8 @@ import org.springframework.jdbc.core.JdbcTemplate;
 
 import javax.sql.DataSource;
 
-@Configuration
-public class DataSourceConfig {
+//@Configuration
+//public class DataSourceConfig {
 
 
 //    @Bean(name = "primaryDataSource")
@@ -38,4 +38,4 @@ public class DataSourceConfig {
 //    public JdbcTemplate secondaryJdbcTemplate(@Qualifier("secondaryDataSource") DataSource dataSource) {
 //        return new JdbcTemplate(dataSource);
 //    }
-}
+//}

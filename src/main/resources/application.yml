@@ -29,6 +29,10 @@ springdoc:
 
 knife4j:
   enable: true
+
+jwt:
+  secret: ${JWT_SECRET}
+  expiration: 86400
 # application.yml
 #pg:
 #  datasource:

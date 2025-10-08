@@ -5,7 +5,7 @@ import com.itheima.myagent.modal.entity.Question;
 
 import java.util.List;
 
-public interface QuestionService extends IService<Question> {
+public interface QuestionService  {
     // 查询所有题目
     List<Question> findAll();
 
@@ -16,7 +16,7 @@ public interface QuestionService extends IService<Question> {
     boolean saveQuestion(Question question);
 
     // 更新题目
-    boolean updateQuestion(String id, Question question);
+    boolean updateQuestion(Long id, Question question);
 
     // 删除题目
     boolean deleteById(String id);
