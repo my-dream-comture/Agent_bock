@@ -12,5 +12,4 @@ public class QuestionDTO {
     private String userId;
     private String status;
     private String BankId;
-
 }
