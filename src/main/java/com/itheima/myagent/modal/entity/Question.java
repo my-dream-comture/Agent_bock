@@ -13,6 +13,7 @@ public class Question {
     private String title;
     private String content;
     private String answer;
+    private String BankId;
     private String createTime;
     private String updateTime;
     private String userId;

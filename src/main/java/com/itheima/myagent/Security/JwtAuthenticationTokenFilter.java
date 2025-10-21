@@ -1,5 +1,8 @@
 package com.itheima.myagent.Security;
 
+import com.alibaba.fastjson.JSON;
+import com.itheima.myagent.common.Response;
+import com.itheima.myagent.common.ResponseEnum;
 import com.itheima.myagent.modal.entity.User;
 import com.itheima.myagent.utils.JwtUtil;
 import io.jsonwebtoken.Claims;
@@ -9,19 +12,22 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.NonNull;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
+import java.io.PrintWriter;
 
 /**
  * JWT登录授权过滤器
  */
 
 @Component
-public class JwtAuthenticationTokenFilter extends OncePerRequestFilter {
+@Slf4j
+    public class JwtAuthenticationTokenFilter extends OncePerRequestFilter {
 
     @Override
     protected void doFilterInternal(@NonNull HttpServletRequest request, @NonNull HttpServletResponse response,
@@ -39,9 +45,15 @@ public class JwtAuthenticationTokenFilter extends OncePerRequestFilter {
 
             Object uid = jwt.getPayload().get("sub");
         }catch (Exception e){
-            // token格式不正确
-            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "token验证失败");
-            return;
+            response.setCharacterEncoding("UTF-8");
+            response.setContentType("text/html; charset=utf-8");
+            try(PrintWriter writer = response.getWriter()) {
+                writer.print(JSON.toJSONString(new Response<>(ResponseEnum.NOT_LOGIN, null)));
+                writer.flush();
+            }catch (Exception e1){
+                e1.printStackTrace();
+            }
+
         }
 
 

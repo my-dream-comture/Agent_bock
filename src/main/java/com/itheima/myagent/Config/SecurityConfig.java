@@ -1,6 +1,8 @@
 package com.itheima.myagent.Config;
 
+import com.itheima.myagent.Security.AuthenticationEntryPointImpl;
 import com.itheima.myagent.Security.JwtAuthenticationTokenFilter;
+import com.itheima.myagent.Security.MyAccessDeniedHandler;
 import com.itheima.myagent.Security.UserDetailServiceImp;
 import com.itheima.myagent.annotation.Accessannotation;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,6 +21,7 @@ import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.provisioning.InMemoryUserDetailsManager;
+import org.springframework.security.web.AuthenticationEntryPoint;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.web.method.HandlerMethod;
@@ -42,10 +45,16 @@ public class SecurityConfig {
 
     private final UserDetailServiceImp userDetailsService;
 
-    public SecurityConfig(ApplicationContext applicationContext, JwtAuthenticationTokenFilter jwtAuthenticationTokenFilter, UserDetailServiceImp userDetailsService) {
+    private final AuthenticationEntryPoint authenticationEntryPoint;
+
+    private final MyAccessDeniedHandler myAccessDeniedHandler;
+
+    public SecurityConfig(ApplicationContext applicationContext, JwtAuthenticationTokenFilter jwtAuthenticationTokenFilter, UserDetailServiceImp userDetailsService, AuthenticationEntryPoint authenticationEntryPoint, MyAccessDeniedHandler myAccessDeniedHandler) {
         this.applicationContext = applicationContext;
         this.jwtAuthenticationTokenFilter = jwtAuthenticationTokenFilter;
         this.userDetailsService = userDetailsService;
+        this.authenticationEntryPoint = authenticationEntryPoint;
+        this.myAccessDeniedHandler = myAccessDeniedHandler;
     }
 
     @Bean
@@ -96,14 +105,17 @@ public class SecurityConfig {
                         .requestMatchers(anonymousUrls.toArray(new String[0])).permitAll()
                         // 允许所有OPTIONS请求
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+                        .requestMatchers("/login").permitAll()
                         // 允许 SpringMVC 的默认错误地址匿名访问
                         .requestMatchers("/error").permitAll()
                         // 允许任意请求被已登录用户访问，不检查Authority
                         .anyRequest().authenticated())
                 .authenticationManager(authenticationManager())
+                .exceptionHandling(exceptionHandling -> exceptionHandling.authenticationEntryPoint(authenticationEntryPoint)
+                        .accessDeniedHandler(myAccessDeniedHandler))
                 // 加我们自定义的过滤器，替代UsernamePasswordAuthenticationFilter
                 .addFilterBefore(jwtAuthenticationTokenFilter, UsernamePasswordAuthenticationFilter.class)
-                .formLogin(httpSecurityFormLoginConfigurer -> httpSecurityFormLoginConfigurer.loginPage("/login").failureForwardUrl("/login?error"));
+                .formLogin(httpSecurityFormLoginConfigurer -> httpSecurityFormLoginConfigurer.loginPage("/login").failureForwardUrl("/error"));
 
 
 

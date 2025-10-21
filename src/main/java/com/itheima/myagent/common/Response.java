@@ -26,6 +26,9 @@ public class Response<T> implements Serializable {
         this(code.getCode(), data, code.getMessage());
     }
 
+    public Response(ResponseEnum code) {
+        this(code, null);
+    }
 
 
 

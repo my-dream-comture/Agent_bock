@@ -5,8 +5,11 @@ import lombok.Getter;
 @Getter
 public enum ResponseEnum {
 
-    SUCCESS(0, "ok"),
-    Error(500,"系统错误");
+    SUCCESS(200, "ok"),
+    Error(500,"系统错误"),
+    NOT_AUTHORIZED(403,"无权限"),
+
+    NOT_LOGIN(401,"未登录");
     /**
      * 状态码
      */

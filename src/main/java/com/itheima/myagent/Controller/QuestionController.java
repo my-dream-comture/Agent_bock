@@ -1,6 +1,8 @@
 package com.itheima.myagent.Controller;
 
 import com.itheima.myagent.Service.QuestionService;
+import com.itheima.myagent.common.Response;
+import com.itheima.myagent.modal.dto.QuestionDTO;
 import com.itheima.myagent.modal.entity.Question;
 import org.springframework.web.bind.annotation.*;
 
@@ -17,32 +19,32 @@ public class QuestionController {
     }
 
     // 查询所有题目
-    @GetMapping
+    @PostMapping("/findAll")
     public List<Question> findAll() {
         return questionService.findAll();
     }
 
     // 根据ID查询题目
-    @GetMapping("/{id}")
+    @PostMapping("/findById/{id}")
     public Question findById(@PathVariable String id) {
         return questionService.findById(id);
     }
 
     // 添加题目
-    @PostMapping
-    public boolean save(@RequestBody Question question) {
-        return questionService.saveQuestion(question);
+    @PostMapping("/save")
+    public Response<?> save(@RequestBody QuestionDTO questionDTO) {
+        return questionService.saveQuestion(questionDTO);
     }
 
     // 更新题目
-    @PutMapping("/{id}")
-    public boolean update(@PathVariable Long id, @RequestBody Question question) {
-        return questionService.updateQuestion(id, question);
+    @PostMapping("/update")
+    public Response<?> update( @RequestBody Question question) {
+        return questionService.updateQuestion(question);
     }
 
     // 删除题目
-    @DeleteMapping("/{id}")
-    public boolean delete(@PathVariable String id) {
-        return questionService.deleteById(id);
+    @PostMapping("/delete")
+    public Response<?> delete(@RequestBody Question question) {
+        return questionService.deleteById(question);
     }
 }
