@@ -30,4 +30,8 @@ public class UserDetailImp implements UserDetails {
         return user.getUserName();
     }
 
+    public Long getUserId() {
+        return user.getId();
+    }
+
 }

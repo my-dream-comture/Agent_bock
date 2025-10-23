@@ -19,14 +19,14 @@ public class QuestionController {
     }
 
     // 查询所有题目
-    @PostMapping("/findAll")
-    public List<Question> findAll() {
-        return questionService.findAll();
+    @PostMapping("/findByBankId/{bankId}")
+    public Response<List<Question>> findByBankId(@PathVariable Long bankId) {
+        return questionService.findByBankId(bankId);
     }
 
     // 根据ID查询题目
     @PostMapping("/findById/{id}")
-    public Question findById(@PathVariable String id) {
+    public Response<Question> findById(@PathVariable String id) {
         return questionService.findById(id);
     }
 

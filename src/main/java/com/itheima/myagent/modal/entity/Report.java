@@ -1,8 +1,12 @@
 package com.itheima.myagent.modal.entity;
 
+import java.io.Serial;
+import java.io.Serializable;
 import java.util.List;
 
-public class Report {
+public class Report implements Serializable {
+    @Serial
+    private static final long serialVersionUID = 1L;
     String title;
     List<String> content;
 

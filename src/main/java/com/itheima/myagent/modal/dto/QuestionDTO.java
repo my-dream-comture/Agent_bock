@@ -11,5 +11,5 @@ public class QuestionDTO {
     private String updateTime;
     private String userId;
     private String status;
-    private String BankId;
+    private Long BankId;
 }

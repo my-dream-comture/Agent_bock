@@ -1,5 +1,6 @@
 package com.itheima.myagent.Service.imp;
 
+import com.itheima.myagent.Security.UserDetailImp;
 import com.itheima.myagent.Service.UserService;
 import com.itheima.myagent.common.Response;
 import com.itheima.myagent.modal.dto.LoginDTO;
@@ -34,8 +35,9 @@ public class UserServiceImp implements UserService {
     public Response<String> login(LoginDTO user) {
         UsernamePasswordAuthenticationToken token = new UsernamePasswordAuthenticationToken(user.getUsername(), user.getPassword());
         Authentication authenticate = authenticationManager.authenticate(token);
+        UserDetailImp principal = (UserDetailImp) authenticate.getPrincipal();
 
-        String Jwt = JwtUtil.createToken(user.getUsername());
+        String Jwt = JwtUtil.createToken(String.valueOf(principal.getUserId()));
         redisUtil.setCacheObject(user.getUsername(), Jwt, 60 * 1000, TimeUnit.MILLISECONDS);
         return new Response<String>(200, Jwt, "登录成功");
     }

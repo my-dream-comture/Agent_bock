@@ -3,8 +3,10 @@ package com.itheima.myagent.Security;
 import com.alibaba.fastjson.JSON;
 import com.itheima.myagent.common.Response;
 import com.itheima.myagent.common.ResponseEnum;
+import com.itheima.myagent.common.ThreadLocalContant;
 import com.itheima.myagent.modal.entity.User;
 import com.itheima.myagent.utils.JwtUtil;
+import com.itheima.myagent.utils.ResponseUtil;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jws;
 import jakarta.servlet.FilterChain;
@@ -40,30 +42,18 @@ import java.io.PrintWriter;
             return;
         }
         try{
-
             Jws<Claims> jwt = JwtUtil.parseClaim(authorization);
-
-            Object uid = jwt.getPayload().get("sub");
+            String uid = (String) jwt.getPayload().get("sub");
+            ThreadLocalContant.set(Long.valueOf(uid));
         }catch (Exception e){
-            response.setCharacterEncoding("UTF-8");
-            response.setContentType("text/html; charset=utf-8");
-            try(PrintWriter writer = response.getWriter()) {
-                writer.print(JSON.toJSONString(new Response<>(ResponseEnum.NOT_LOGIN, null)));
-                writer.flush();
-            }catch (Exception e1){
-                e1.printStackTrace();
-            }
+            log.info("token解析失败:{}",e.getMessage());
+            ResponseUtil.response(response, new Response<>(ResponseEnum.Error, e.getMessage()));
 
         }
-
-
-        // todo 解析JWT获取用户信息
+        // 生成authentication权限认证
         User loginUser = new User();
-
-        UsernamePasswordAuthenticationToken authenticationToken =
-                new UsernamePasswordAuthenticationToken(loginUser,null,null);
+        UsernamePasswordAuthenticationToken authenticationToken = new UsernamePasswordAuthenticationToken(loginUser,null,null);
         SecurityContextHolder.getContext().setAuthentication(authenticationToken);
-
         chain.doFilter(request, response);
     }
 

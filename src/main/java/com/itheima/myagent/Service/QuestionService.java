@@ -1,17 +1,18 @@
 package com.itheima.myagent.Service;
 
+import com.baomidou.mybatisplus.extension.service.IService;
 import com.itheima.myagent.common.Response;
 import com.itheima.myagent.modal.dto.QuestionDTO;
 import com.itheima.myagent.modal.entity.Question;
 
 import java.util.List;
 
-public interface QuestionService  {
+public interface QuestionService extends IService<Question> {
     // 查询所有题目
-    List<Question> findAll();
+    Response<List<Question>> findByBankId(Long bankId);
 
     // 根据ID查询题目
-    Question findById(String id);
+    Response<Question> findById(String id);
 
     // 添加题目
     Response<?> saveQuestion(QuestionDTO questionDTO);
